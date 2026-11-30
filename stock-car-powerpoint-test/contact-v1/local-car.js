@@ -97,10 +97,51 @@ async function start(bytes){
  new ResizeObserver(resize).observe(stage); resize();select(mode);
  stage.dataset.ready='true';stage.dataset.patches='4';loading.hidden=true;
 }
-const picker=$('model-file');
+const picker=$('model-file'), remember=$('remember-model'), forget=$('forget-model'), status=$('file-status');
+const DB='sbrs-contact-patch-local-cache-v1', KEY='coach-selected-stock-car';
+function storage(mode,method,value){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB,1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('vehicles');
+  request.onerror=()=>reject(request.error);
+  request.onblocked=()=>reject(new Error('Browser storage is unavailable.'));
+  request.onsuccess=()=>{
+   const db=request.result;
+   try{
+    const t=db.transaction('vehicles',mode), store=t.objectStore('vehicles');
+    const q=method==='put'?store.put(value,KEY):store[method](KEY);
+    t.oncomplete=()=>{db.close();resolve(q.result);};
+    t.onabort=t.onerror=()=>{db.close();reject(t.error||q.error);};
+   }catch(e){db.close();reject(e);}
+  };
+ });
+}
+async function launch(file){
+ if(file.size>80*1024*1024)throw Error('Model is too large.');
+ await start(await file.arrayBuffer());
+}
+function transient(message){badge.textContent=message;}
 picker.addEventListener('change',async()=>{
  const file=picker.files?.[0];if(!file)return;
- picker.disabled=true;$('file-status').textContent='Opening the original model…';
- try{if(file.size>80*1024*1024)throw Error('Model is too large.');await start(await file.arrayBuffer());}
- catch(e){console.error(e);$('file-status').textContent=e?.message||'Could not open this file.';picker.disabled=false;picker.value='';}
+ picker.disabled=true;status.textContent='Opening the original model…';const save=remember.checked;
+ try{
+  await launch(file);
+  if(save){
+   try{await storage('readwrite','put',file);forget.hidden=false;transient('Model remembered on this browser');}
+   catch{transient('Model loaded but browser storage is unavailable');}
+  }
+ }catch(e){status.textContent=e?.message||'Could not open this file.';picker.disabled=false;picker.value='';}
 });
+forget.onclick=async()=>{
+ try{await storage('readwrite','delete'); forget.hidden=true;transient('Saved model removed');}
+ catch{transient('Could not remove the saved model');}
+};
+(async()=>{
+ picker.disabled=true;
+ try{
+  let timer;
+  const file=await Promise.race([storage('readonly','get'),new Promise(r=>{timer=setTimeout(r,2000);})]).finally(()=>clearTimeout(timer));
+  if(file){status.textContent='Opening the car remembered on this browser…';await launch(file);forget.hidden=false;transient('Remembered model loaded');}
+ }catch{status.textContent='Choose the model file from this computer.';}
+ finally{picker.disabled=false;}
+})();
