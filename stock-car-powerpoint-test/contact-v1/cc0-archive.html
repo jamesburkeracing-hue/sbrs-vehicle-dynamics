@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tire Contact Patch | Classroom Test</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" defer></script>
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+<link rel="stylesheet" href="./lesson.css">
+<script type="module" src="./lesson.js"></script>
+</head>
+<body>
+<main>
+ <div id="stage" aria-label="Interactive 3D illustration of four tire contact patches">
+  <div id="initial" role="status">Loading the stock car…</div>
+  <div class="indicator"><span id="office">Checking Office</span></div>
+ </div>
+ <nav aria-label="Camera views">
+  <button type="button" data-view="angle" aria-pressed="true">3D view</button>
+  <button type="button" data-view="top" aria-pressed="false">Top view</button>
+  <button type="button" data-view="under" aria-pressed="false">Under glass</button>
+  <label><input id="show-patches" type="checkbox" checked> Show patches</label>
+ </nav>
+ <p id="caption"><b>Red = tire contact area.</b> Illustrative locations, not a pressure reading.</p>
+ <footer>Representative asphalt Late Model · <a href="https://3dassets.dev/assets/stock-car-oval-speedway-asphalt-late-model-929f80dd" target="_blank" rel="noopener">Model credit and CC0 license</a></footer>
+</main>
+</body>
+</html>

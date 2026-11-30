@@ -5,13 +5,13 @@
 <title>Tire Contact Patch | Classroom Test</title>
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
-<link rel="stylesheet" href="./lesson.css">
-<script type="module" src="./lesson.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://appsforoffice.microsoft.com 'unsafe-inline'; style-src 'self'; img-src 'self' blob: data:; connect-src blob: data:; worker-src blob:"><link rel="stylesheet" href="./local-car.css">
+<script type="module" src="./local-car.js"></script>
 </head>
 <body>
 <main>
  <div id="stage" aria-label="Interactive 3D illustration of four tire contact patches">
-  <div id="initial" role="status">Loading the stock car…</div>
+  <div id="initial" role="status"><div class="pick"><h2>Original Late Model</h2><p>Choose the stock-car file from this computer. It stays here.</p><label class="pick-button" for="model-file">Open Late Model</label><input id="model-file" type="file" accept=".glb,model/gltf-binary"><p id="file-status" aria-live="polite"></p></div></div>
   <div class="indicator"><span id="office">Checking Office</span></div>
  </div>
  <nav aria-label="Camera views">
@@ -21,7 +21,7 @@
   <label><input id="show-patches" type="checkbox" checked> Show patches</label>
  </nav>
  <p id="caption"><b>Red = tire contact area.</b> Illustrative locations, not a pressure reading.</p>
- <footer>Representative asphalt Late Model · <a href="https://3dassets.dev/assets/stock-car-oval-speedway-asphalt-late-model-929f80dd" target="_blank" rel="noopener">Model credit and CC0 license</a></footer>
+ <footer>Original classroom Late Model · loaded from this computer, not uploaded</footer>
 </main>
 </body>
 </html>
